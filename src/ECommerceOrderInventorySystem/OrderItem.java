@@ -1,0 +1,28 @@
+package ECommerceOrderInventorySystem;
+
+public class OrderItem {
+    private Product product;
+    private int quantity;
+
+    public OrderItem(Product product, int quantity) {
+        this.product = product;
+        this.quantity = quantity;
+    }
+
+    public Product getProduct() { return product; }
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int qty) { this.quantity = qty; }
+
+    public double getSubtotal() {
+        return product.getFinalPrice() * quantity;
+    }
+
+    @Override
+    public String toString() {
+        return "OrderItem{" +
+                "product=" + product.getName() +
+                ", quantity=" + quantity +
+                ", subtotal=" + getSubtotal() +
+                '}';
+    }
+}
